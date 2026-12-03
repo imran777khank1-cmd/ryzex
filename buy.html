@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buy RyzeX Premium</title>
+<meta name="description" content="Get RyzeX Premium. Pay with PayPal or card and get your key instantly.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --night: #0d0618; --panel: #1f1036; --line: rgba(255,160,210,.14); --line-strong: rgba(255,150,200,.3); --text: #fff3f9; --muted: #c2abd4; --sun1: #ffd36e; --sun2: #ff8a4c; --sun3: #ff3d9a; --ok: #6ef0a8; --sun: linear-gradient(100deg, var(--sun1), var(--sun2) 45%, var(--sun3)); }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, "Segoe UI", system-ui, sans-serif; color: var(--text); background: radial-gradient(ellipse at 80% -10%, rgba(255,61,154,.25), transparent 55%), radial-gradient(ellipse at 0% 110%, rgba(255,138,76,.18), transparent 55%), var(--night); min-height: 100vh; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 32px 16px 60px; }
+a { color: var(--sun1); }
+.top { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; text-decoration: none; color: inherit; }
+.top img { width: 40px; height: 40px; border-radius: 10px; }
+.top b { font-size: 20px; letter-spacing: .04em; background: var(--sun); -webkit-background-clip: text; background-clip: text; color: transparent; }
+h1 { font-size: clamp(30px, 5vw, 44px); margin: 0 0 8px; }
+.lead { color: var(--muted); margin: 0 0 26px; line-height: 1.55; }
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.plan { cursor: pointer; text-align: left; padding: 18px; border-radius: 16px; background: var(--panel); border: 1.5px solid var(--line); color: inherit; font: inherit; transition: border-color .15s, transform .15s; }
+.plan:hover { transform: translateY(-2px); }
+.plan.on { border-color: var(--sun2); box-shadow: 0 0 30px rgba(255,138,76,.25); }
+.plan .p { font-size: 30px; font-weight: 800; margin: 6px 0 2px; }
+.plan small { color: var(--muted); }
+.plan .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: rgba(110,240,168,.14); color: var(--ok); margin-left: 6px; }
+.card { margin-top: 18px; padding: 20px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); }
+label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+input { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line-strong); background: rgba(255,255,255,.05); color: var(--text); font: inherit; font-size: 18px; letter-spacing: .08em; text-transform: uppercase; }
+input:focus { outline: none; border-color: var(--sun2); }
+.hint { color: var(--muted); font-size: 13px; margin-top: 6px; line-height: 1.5; }
+.err { color: #ff8fa8; font-size: 14px; margin-top: 10px; min-height: 1em; }
+#paypal { margin-top: 18px; min-height: 50px; }
+.done { display: none; text-align: center; }
+.done.show { display: block; }
+.key { font-family: Consolas, monospace; font-size: clamp(18px, 4vw, 26px); font-weight: 700; letter-spacing: .06em; padding: 16px; border-radius: 14px; background: rgba(255,211,110,.08); border: 1px dashed var(--sun1); margin: 14px 0; word-break: break-all; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 12px; border: 0; font: inherit; font-weight: 700; cursor: pointer; background: var(--sun); color: #1a0b25; }
+.btn.ghost { background: rgba(255,255,255,.06); color: var(--text); border: 1px solid var(--line-strong); }
+ol { text-align: left; color: var(--muted); line-height: 1.7; }
+details { margin-top: 22px; color: var(--muted); }
+summary { cursor: pointer; color: var(--text); font-weight: 600; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.row input { flex: 1; min-width: 200px; font-size: 15px; }
+.small { font-size: 13px; color: var(--muted); margin-top: 22px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="top" href="./"><img src="logo.png" alt=""><b>RYZEX</b></a>
+
+  <div id="buyBox">
+    <h1>Get RyzeX Premium</h1>
+    <p class="lead">Pay with PayPal or a card and get your key <b>instantly</b>, right on this page. Every Premium tweak, 1 ms mode, Max FPS preset and Auto Boost.</p>
+
+    <div class="plans" id="plans">
+      <button class="plan" data-plan="m1"><b>1 month</b><div class="p">$8</div><small>Try it out</small></button>
+      <button class="plan on" data-plan="m6"><b>6 months</b><span class="tag">Save 69%</span><div class="p">$15</div><small>$2.50 a month</small></button>
+      <button class="plan" data-plan="life"><b>Lifetime</b><span class="tag">Best</span><div class="p">$25</div><small>Pay once, keep it forever</small></button>
+    </div>
+
+    <div class="card">
+      <label for="pc">Your RyzeX PC code</label>
+      <input id="pc" placeholder="ABCD-1234" maxlength="9" autocomplete="off" spellcheck="false">
+      <div class="hint">Open RyzeX → <b>Settings</b> → <b>Your PC code</b> → Copy. Your key will work on this PC only. Don't have RyzeX yet? <a href="./">Download it free</a> first.</div>
+      <div class="err" id="err"></div>
+      <div id="paypal"><div class="hint">Loading payment…</div></div>
+    </div>
+
+    <details>
+      <summary>Lost your key?</summary>
+      <p class="hint">Find the <b>Transaction ID</b> in the PayPal receipt email you got, and paste it here.</p>
+      <div class="row"><input id="txn" placeholder="e.g. 8AB12345CD678901E"><button class="btn ghost" id="recoverBtn">Show my key</button></div>
+      <div class="err" id="err2"></div>
+    </details>
+
+    <p class="small">✅ Payments are handled by PayPal. RyzeX never sees your card. · Not happy? Full refund within 3 days: message us on <a href="https://discord.gg/mBEDWzEGN">Discord</a>. · Prefer to buy on Discord? That works too.</p>
+  </div>
+
+  <div class="card done" id="done">
+    <h1>🎉 Thank you!</h1>
+    <p class="lead" id="doneInfo"></p>
+    <div class="key" id="key"></div>
+    <button class="btn" id="copyBtn">Copy key</button>
+    <ol>
+      <li>Open <b>RyzeX</b></li>
+      <li>Click <b>Premium</b> → <b>I have a key</b></li>
+      <li>Paste the key and press <b>Unlock</b></li>
+    </ol>
+    <p class="hint">📸 Take a screenshot of this key or save it somewhere. You can also get it again anytime with your PayPal Transaction ID: <b id="txnOut"></b></p>
+  </div>
+</div>
+
+<script>
+// ↓↓↓ Your Cloudflare Worker address (the robot) ↓↓↓
+const API = 'https://ryzex-shop.ik8730401.workers.dev';
+
+let plan = 'm6';
+const $ = s => document.querySelector(s);
+const pcVal = () => $('#pc').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+const pcOk = () => /^[A-HJ-NP-Z2-9]{8}$/.test(pcVal());
+
+// PC code from the RyzeX app link (buy.html?pc=ABCD-1234&plan=life)
+const q = new URLSearchParams(location.search);
+if (q.get('pc')) { const v = q.get('pc').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8); $('#pc').value = v.length > 4 ? v.slice(0, 4) + '-' + v.slice(4) : v; }
+if (q.get('plan') && ['m1', 'm6', 'life'].includes(q.get('plan'))) plan = q.get('plan');
+document.querySelectorAll('.plan').forEach(b => {
+  b.classList.toggle('on', b.dataset.plan === plan);
+  b.onclick = () => { plan = b.dataset.plan; document.querySelectorAll('.plan').forEach(x => x.classList.toggle('on', x === b)); };
+});
+$('#pc').addEventListener('input', () => { let v = pcVal().slice(0, 8); $('#pc').value = v.length > 4 ? v.slice(0, 4) + '-' + v.slice(4) : v; $('#err').textContent = ''; });
+
+function showKey(r) {
+  $('#buyBox').style.display = 'none';
+  $('#done').classList.add('show');
+  $('#key').textContent = r.key;
+  $('#doneInfo').textContent = `${r.plan} · for PC ${r.pc} · ${r.until === 'Lifetime' ? 'never expires' : 'valid until ' + r.until}`;
+  $('#txnOut').textContent = r.txn;
+  window.scrollTo(0, 0);
+}
+$('#copyBtn').onclick = async () => { try { await navigator.clipboard.writeText($('#key').textContent); $('#copyBtn').textContent = 'Copied!'; } catch { } };
+
+$('#recoverBtn').onclick = async () => {
+  $('#err2').textContent = 'Checking…';
+  try {
+    const r = await (await fetch(API + '/recover', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ txn: $('#txn').value }) })).json();
+    if (r.key) showKey(r); else $('#err2').textContent = r.error || 'Not found.';
+  } catch { $('#err2').textContent = 'Could not connect. Try again.'; }
+};
+
+(async () => {
+  try {
+    const cfg = await (await fetch(API + '/config')).json();
+    await new Promise((res, rej) => { const s = document.createElement('script'); s.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(cfg.clientId)}&currency=USD&intent=capture&enable-funding=card`; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+    $('#paypal').innerHTML = '';
+    paypal.Buttons({
+      style: { shape: 'pill', color: 'gold', label: 'pay', height: 48 },
+      onClick: (data, actions) => { if (!pcOk()) { $('#err').textContent = 'Enter your RyzeX PC code first (Settings → Your PC code).'; $('#pc').focus(); return actions.reject(); } return actions.resolve(); },
+      createOrder: async () => {
+        const r = await (await fetch(API + '/create-order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ plan, pc: pcVal() }) })).json();
+        if (!r.id) { $('#err').textContent = r.error || 'Could not start the payment.'; throw new Error('no order'); }
+        return r.id;
+      },
+      onApprove: async (data) => {
+        $('#err').textContent = 'Payment received, making your key…';
+        const r = await (await fetch(API + '/capture-order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orderID: data.orderID }) })).json();
+        if (r.key) showKey(r); else $('#err').textContent = r.error || 'Something went wrong. Message us on Discord with your PayPal Transaction ID.';
+      },
+      onError: () => { $('#err').textContent = 'The payment didn\'t go through. Nothing was charged. Try again.'; },
+    }).render('#paypal');
+  } catch { $('#paypal').innerHTML = '<div class="hint">Payments are not available right now. You can still buy on <a href="https://discord.gg/mBEDWzEGN">Discord</a>.</div>'; }
+})();
+</script>
+</body>
+</html>
