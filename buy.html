@@ -132,7 +132,7 @@ $('#recoverBtn').onclick = async () => {
 (async () => {
   try {
     const cfg = await (await fetch(API + '/config')).json();
-    await new Promise((res, rej) => { const s = document.createElement('script'); s.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(cfg.clientId)}&currency=USD&intent=capture&enable-funding=card`; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+    await new Promise((res, rej) => { const s = document.createElement('script'); s.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(cfg.clientId)}&currency=USD&intent=capture`; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
     $('#paypal').innerHTML = '';
     paypal.Buttons({
       style: { shape: 'pill', color: 'gold', label: 'pay', height: 48 },
