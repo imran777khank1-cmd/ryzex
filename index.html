@@ -197,6 +197,17 @@ footer .brand img { width: 28px; height: 28px; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
 }
+/* reviews */
+.rv-stars { color: rgba(255, 255, 255, .18); letter-spacing: 2px; }
+.rv-stars .on { color: var(--sun1); text-shadow: 0 0 10px rgba(255, 211, 110, .45); }
+.rv-big { display: inline-flex; align-items: center; gap: 12px; margin-top: 14px; font-size: 18px; }
+.rv-big .rv-stars { font-size: 26px; }
+.rv-big b { font-family: var(--display); font-size: 30px; }
+.rv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.rv-card { padding: 20px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+.rv-card p { margin: 0; color: var(--text); line-height: 1.55; overflow-wrap: anywhere; }
+.rv-by { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--muted); margin-top: auto; }
+.rv-by b { color: var(--text); }
 </style>
 </head>
 <body>
@@ -247,7 +258,7 @@ footer .brand img { width: 28px; height: 28px; }
   <div class="wrap">
     <span><svg><use href="#i-undo"/></svg>Every change undoable</span>
     <span><svg><use href="#i-shield"/></svg>Restore point before changes</span>
-    <span><svg><use href="#i-check"/></svg>No drivers, no disabling security</span>
+    <span><svg><use href="#i-check"/></svg>Never turns off your security</span>
     <span><svg><use href="#i-bolt"/></svg>Most tweaks work without a restart</span>
   </div>
 </div>
@@ -267,7 +278,7 @@ footer .brand img { width: 28px; height: 28px; }
         <ul><li>Network card power saving off</li><li>Fortnite region ping test</li><li>Repairs settings "boosters" break</li></ul></div>
       <div class="feat"><div class="ic"><svg><use href="#i-gauge"/></svg></div><h3>FPS &amp; Power</h3><p>Keep your CPU, GPU and drives at full speed.</p>
         <ul><li>Ultimate Performance plan</li><li>PCIe full speed</li><li>Game Boost closes background apps</li></ul></div>
-      <div class="feat"><div class="ic"><svg><use href="#i-pad"/></svg></div><h3>Controller</h3><p>For Xbox, PS4 and PS5 controllers.</p>
+      <div class="feat"><div class="ic"><svg><use href="#i-pad"/></svg></div><h3>Controller</h3><p>For Xbox, PS4 and PS5 controllers, with a stick drift test.</p>
         <ul><li>Controller never sleeps</li><li>Detects Bluetooth vs. wired</li><li>Xbox button won't open Game Bar</li></ul></div>
       <div class="feat"><div class="ic"><svg><use href="#i-spark"/></svg></div><h3>Graphics</h3><p>Fortnite presets in one click.</p>
         <ul><li>Competitive, Balanced, Quality</li><li>FPS capped to your monitor</li><li>Refresh-rate fixer (60 → 144/165 Hz)</li></ul></div>
@@ -324,10 +335,21 @@ footer .brand img { width: 28px; height: 28px; }
         <ul>
           <li>Promise a fixed FPS number. Results depend on your PC</li>
           <li>Turn off Windows Defender, updates or other security</li>
-          <li>Install unsigned drivers or "overclock" your controller</li>
+          <li>Install unsigned drivers. The optional 1 ms controller mode uses a Microsoft-signed driver, only if you turn it on, and you can remove it anytime</li>
           <li>Pretend DNS changes or "ping boosters" lower game ping</li>
         </ul></div>
     </div>
+  </div>
+</section>
+
+<section id="reviews" style="padding-top:0" hidden>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Reviews</div>
+      <h2>What players say</h2>
+      <p id="rvSummary">Real ratings sent from inside the RyzeX app.</p>
+    </div>
+    <div class="rv-grid" id="rvGrid"></div>
   </div>
 </section>
 
@@ -336,7 +358,7 @@ footer .brand img { width: 28px; height: 28px; }
     <div class="sec-head">
       <div class="eyebrow">Pricing</div>
       <h2>Start free. <span class="grad">Go Premium</span> when you want more.</h2>
-      <p>No account needed. Buy Premium on our Discord and get your key in minutes.</p>
+      <p>No account needed. Try Premium free for 1 day inside the app, then buy with PayPal or a card and get your key instantly.</p>
     </div>
     <div class="pricing">
       <div class="plan">
@@ -355,7 +377,7 @@ footer .brand img { width: 28px; height: 28px; }
       <div class="plan pro">
         <h3>Premium</h3>
         <div class="price">$8 <small>/ month</small></div>
-        <p class="fine" style="text-align:left;margin-top:-8px">or $22 for 3 months · $60 for a year</p>
+        <p class="fine" style="text-align:left;margin-top:-8px">or <b style="color:var(--sun1)">$15 for 6 months</b> · <b style="color:var(--sun1)">$25 lifetime</b> (pay once, keep it)</p>
         <ul>
           <li><svg><use href="#i-check"/></svg>Everything in Free</li>
           <li><svg><use href="#i-check"/></svg>Boost Fortnite &amp; game scheduling boost</li>
@@ -365,8 +387,9 @@ footer .brand img { width: 28px; height: 28px; }
           <li><svg><use href="#i-check"/></svg>Competitive Fortnite preset</li>
           <li><svg><use href="#i-check"/></svg>Your key is made for your PC</li>
         </ul>
-        <a class="btn btn-sun" href="https://discord.gg/mBEDWzEGN" target="_blank" rel="noopener"><svg><use href="#i-crown"/></svg>Get Premium on Discord</a>
-        <p class="fine">Message us on Discord, pay with PayPal, get your key straight away.</p>
+        <a class="btn btn-sun" href="buy.html"><svg><use href="#i-crown"/></svg>Buy Premium · instant key</a>
+        <a class="btn btn-ghost" href="https://discord.gg/mBEDWzEGN" target="_blank" rel="noopener">or buy on Discord</a>
+        <p class="fine">Try it free for 1 day inside RyzeX. Not happy after buying? Full refund within 3 days.</p>
       </div>
     </div>
   </div>
@@ -377,7 +400,7 @@ footer .brand img { width: 28px; height: 28px; }
     <div class="sec-head"><div class="eyebrow">FAQ</div><h2>Questions</h2></div>
     <div class="faq">
       <details open><summary>Is RyzeX safe?</summary>
-        <p>RyzeX only changes normal Windows settings. It doesn't install drivers, delete system files or turn off security. Every setting is backed up before it changes, and RyzeX creates a System Restore point first. Press Undo all at any time to put everything back.</p></details>
+        <p>RyzeX only changes normal Windows settings. It doesn't delete system files or turn off security, and it only installs a driver if you turn on the optional 1 ms controller mode (a Microsoft-signed driver you can remove anytime). Every setting is backed up before it changes, and RyzeX creates a System Restore point first. Press Undo all at any time to put everything back.</p></details>
       <details><summary>Windows says "Windows protected your PC". What do I do?</summary>
         <p>RyzeX is a new app and isn't code-signed yet, so Windows shows this warning for it. Click <b>More info</b>, then <b>Run anyway</b>.</p>
         <p>If <b>Smart App Control</b> is on, Windows blocks unsigned apps completely. Signing RyzeX is planned so that it opens without warnings.</p></details>
@@ -388,7 +411,7 @@ footer .brand img { width: 28px; height: 28px; }
       <details><summary>Does it work on PS5 or Xbox?</summary>
         <p>No. RyzeX runs on Windows 10 and 11 PCs only. It does support PlayStation and Xbox <b>controllers</b> plugged into a PC.</p></details>
       <details><summary>How do I buy Premium? Does it auto-renew?</summary>
-        <p>Join our Discord and message us. Pay with PayPal ($8 for 1 month, $22 for 3 months or $60 for a year) and send us the PC code shown in RyzeX under Premium. We send you a key made for your PC. In RyzeX, open Premium, choose "I have a key" and paste it. When your time runs out, RyzeX tells you, and you can message us to renew. Nothing renews or charges you automatically.</p></details>
+        <p>First, try it: in RyzeX, open Premium and press <b>Try free for 1 day</b>. To buy, press <b>Buy</b> in RyzeX (or <a href="buy.html">click here</a>), pay with PayPal or a card ($8 for 1 month, $15 for 6 months or $25 lifetime) and your key appears instantly. It's made for your PC. You can also buy on our Discord. Nothing renews or charges you automatically. Not happy? Full refund within 3 days.</p></details>
       <details><summary>Will tweaks get me banned in Fortnite?</summary>
         <p>RyzeX changes Windows settings and Fortnite's own graphics settings file. It doesn't touch the game's files or memory and doesn't inject anything into the game.</p></details>
     </div>
@@ -401,7 +424,7 @@ footer .brand img { width: 28px; height: 28px; }
     <p>Download RyzeX free, run a PC Scan and see what your PC is holding back.</p>
     <div class="ctas">
       <a class="btn btn-sun" href="https://github.com/imran777khank1-cmd/ryzex/releases/latest/download/RyzeX.zip"><svg><use href="#i-dl"/></svg>Download free</a>
-      <a class="btn btn-ghost" href="https://discord.gg/mBEDWzEGN" target="_blank" rel="noopener"><svg><use href="#i-crown"/></svg>Get Premium <small>$8/mo</small></a>
+      <a class="btn btn-ghost" href="buy.html"><svg><use href="#i-crown"/></svg>Get Premium <small>$8/mo</small></a>
     </div>
   </div>
 </section>
@@ -415,5 +438,59 @@ footer .brand img { width: 28px; height: 28px; }
   </div>
 </footer>
 
+<script>
+// Reviews: read the published Google Sheet (CSV). Only reviews the player agreed to show are listed.
+(function () {
+  var URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTkKQmq7CIwVtuEZpSBcsbt7veMRsFP7d0DL0bj0_SQSlinertVw5C3mo9f2IVVzGZx-bZyXm7pzGsv/pub?gid=354388078&single=true&output=csv';
+  var BAD = ['fuck','shit','bitch','nigg','fag','cunt','dick','pussy','whore','slut','retard','porn','merde','putain','connard','salope','encul','niquer','nique ta','batard','شرموط','منيوك','قحب'];
+  function bad(t) { t = (t || '').toLowerCase(); return BAD.some(function (b) { return t.indexOf(b) >= 0; }); }
+  function csv(text) {
+    var rows = [], row = [], cell = '', q = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(cell); cell = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cell); cell = ''; rows.push(row); row = []; }
+      else cell += c;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+  function stars(n) { var s = document.createElement('span'); s.className = 'rv-stars'; for (var i = 1; i <= 5; i++) { var x = document.createElement('span'); x.textContent = '★'; if (i <= Math.round(n)) x.className = 'on'; s.appendChild(x); } return s; }
+  fetch(URL).then(function (r) { return r.ok ? r.text() : ''; }).then(function (text) {
+    if (!text) return;
+    var rows = csv(text), list = [], sum = 0, n = 0;
+    for (var i = 1; i < rows.length; i++) {
+      var r = rows[i], st = parseInt((r[1] || '').trim(), 10);
+      if (!(st >= 1 && st <= 5)) continue;
+      sum += st; n++;
+      var comment = (r[2] || '').trim(), name = (r[3] || '').trim() || 'RyzeX player', show = (r[4] || '').trim().toLowerCase() === 'yes';
+      if (!show || comment.length < 2 || bad(comment) || bad(name)) continue;
+      list.push({ st: st, comment: comment.slice(0, 400), name: name.slice(0, 30), date: (r[0] || '').split(' ')[0] });
+    }
+    if (!n) return;
+    var avg = sum / n;
+    var sum_ = document.getElementById('rvSummary');
+    sum_.textContent = 'Real ratings sent from inside the RyzeX app.';
+    var big = document.createElement('div'); big.className = 'rv-big';
+    big.appendChild(stars(avg));
+    var b = document.createElement('b'); b.textContent = avg.toFixed(1); big.appendChild(b);
+    var c = document.createElement('span'); c.textContent = n + (n === 1 ? ' rating' : ' ratings'); big.appendChild(c);
+    sum_.parentNode.appendChild(big);
+    var grid = document.getElementById('rvGrid');
+    list.reverse().slice(0, 9).forEach(function (rv) {
+      var card = document.createElement('div'); card.className = 'rv-card';
+      card.appendChild(stars(rv.st));
+      var p = document.createElement('p'); p.textContent = rv.comment; card.appendChild(p);
+      var by = document.createElement('div'); by.className = 'rv-by';
+      var nm = document.createElement('b'); nm.textContent = rv.name; by.appendChild(nm);
+      var d = document.createElement('span'); d.textContent = rv.date; by.appendChild(d);
+      card.appendChild(by); grid.appendChild(card);
+    });
+    document.getElementById('reviews').hidden = false;
+  }).catch(function () {});
+})();
+</script>
 </body>
 </html>
