@@ -45,6 +45,7 @@ summary { cursor: pointer; color: var(--text); font-weight: 600; }
 .row input { flex: 1; min-width: 200px; font-size: 15px; }
 .small { font-size: 13px; color: var(--muted); margin-top: 22px; line-height: 1.6; }
 </style>
+<script src="https://www.paypal.com/sdk/js?client-id=BAA2vts54JLZWFTCM3iNwlofcpgdkKqx6BrgxI9axlJoyQcYGeOBED8Udd0kQppthIDsN5FWu7GdWhRpik&currency=USD"></script>
 </head>
 <body>
 <div class="wrap">
@@ -97,7 +98,7 @@ summary { cursor: pointer; color: var(--text); font-weight: 600; }
 const API = 'https://ryzex-shop.ik8730401.workers.dev';
 
 let plan = 'm6';
-const $ = s => document.querySelector(s);
+const $ = s => document.querySelector(s); // tiny helper
 const pcVal = () => $('#pc').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
 const pcOk = () => /^[A-HJ-NP-Z2-9]{8}$/.test(pcVal());
 
@@ -131,8 +132,7 @@ $('#recoverBtn').onclick = async () => {
 
 (async () => {
   try {
-    const cfg = await (await fetch(API + '/config')).json();
-    await new Promise((res, rej) => { const s = document.createElement('script'); s.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(cfg.clientId)}&currency=USD&intent=capture`; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+    if (!window.paypal) throw new Error('PayPal did not load');
     $('#paypal').innerHTML = '';
     paypal.Buttons({
       style: { shape: 'pill', color: 'gold', label: 'pay', height: 48 },
@@ -149,7 +149,7 @@ $('#recoverBtn').onclick = async () => {
       },
       onError: () => { $('#err').textContent = 'The payment didn\'t go through. Nothing was charged. Try again.'; },
     }).render('#paypal');
-  } catch { $('#paypal').innerHTML = '<div class="hint">Payments are not available right now. You can still buy on <a href="https://discord.gg/mBEDWzEGN">Discord</a>.</div>'; }
+  } catch (e) { console.error('RyzeX shop:', e); $('#paypal').innerHTML = '<div class="hint">Payments are not available right now. You can still buy on <a href="https://discord.gg/mBEDWzEGN">Discord</a>.</div>'; }
 })();
 </script>
 </body>
