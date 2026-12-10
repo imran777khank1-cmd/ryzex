@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Buy RyzeX Premium</title>
-<meta name="description" content="Get RyzeX Premium. Pay with PayPal or card and get your key instantly.">
+<meta name="description" content="Get RyzeX Premium. Pay by card, Apple Pay or Google Pay and get your key instantly.">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -32,7 +32,10 @@ input { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid 
 input:focus { outline: none; border-color: var(--sun2); }
 .hint { color: var(--muted); font-size: 13px; margin-top: 6px; line-height: 1.5; }
 .err { color: #ff8fa8; font-size: 14px; margin-top: 10px; min-height: 1em; }
-#paypal { margin-top: 18px; min-height: 50px; }
+#pay { margin-top: 18px; }
+#payBtn { width: 100%; padding: 15px; font-size: 17px; border-radius: 99px; }
+#payBtn[disabled] { opacity: .6; cursor: wait; }
+.test { display: none; margin-top: 10px; padding: 8px 12px; border-radius: 10px; background: rgba(255,211,110,.1); color: var(--sun1); font-size: 13px; }
 .done { display: none; text-align: center; }
 .done.show { display: block; }
 .key { font-family: Consolas, monospace; font-size: clamp(18px, 4vw, 26px); font-weight: 700; letter-spacing: .06em; padding: 16px; border-radius: 14px; background: rgba(255,211,110,.08); border: 1px dashed var(--sun1); margin: 14px 0; word-break: break-all; }
@@ -45,7 +48,6 @@ summary { cursor: pointer; color: var(--text); font-weight: 600; }
 .row input { flex: 1; min-width: 200px; font-size: 15px; }
 .small { font-size: 13px; color: var(--muted); margin-top: 22px; line-height: 1.6; }
 </style>
-<script src="https://www.paypal.com/sdk/js?client-id=BAA2vts54JLZWFTCM3iNwlofcpgdkKqx6BrgxI9axlJoyQcYGeOBED8Udd0kQppthIDsN5FWu7GdWhRpik&currency=USD"></script>
 </head>
 <body>
 <div class="wrap">
@@ -53,7 +55,7 @@ summary { cursor: pointer; color: var(--text); font-weight: 600; }
 
   <div id="buyBox">
     <h1>Get RyzeX Premium</h1>
-    <p class="lead">Pay with PayPal or a card and get your key <b>instantly</b>, right on this page. Every Premium tweak, 1 ms mode, Max FPS preset and Auto Boost.</p>
+    <p class="lead">Pay by card, Apple Pay or Google Pay and get your key <b>instantly</b>, right on this page. Every Premium tweak, 1 ms mode, Max FPS preset and Auto Boost.</p>
 
     <div class="plans" id="plans">
       <button class="plan" data-plan="m1"><b>1 month</b><div class="p">$8</div><small>Try it out</small></button>
@@ -66,17 +68,17 @@ summary { cursor: pointer; color: var(--text); font-weight: 600; }
       <input id="pc" placeholder="ABCD-1234" maxlength="9" autocomplete="off" spellcheck="false">
       <div class="hint">Open RyzeX → <b>Settings</b> → <b>Your PC code</b> → Copy. Your key will work on this PC only. Don't have RyzeX yet? <a href="./">Download it free</a> first.</div>
       <div class="err" id="err"></div>
-      <div id="paypal"><div class="hint">Loading payment…</div></div>
+      <div id="pay"><button class="btn" id="payBtn">💳 Pay $15 · card / Apple Pay</button><div class="test" id="testNote">Test mode: no real money is taken.</div></div>
     </div>
 
     <details>
       <summary>Lost your key?</summary>
-      <p class="hint">Find the <b>Transaction ID</b> in the PayPal receipt email you got, and paste it here.</p>
-      <div class="row"><input id="txn" placeholder="e.g. 8AB12345CD678901E"><button class="btn ghost" id="recoverBtn">Show my key</button></div>
+      <p class="hint">Paste your <b>payment ID</b> (shown under your key after paying). Bought with PayPal before? Your PayPal <b>Transaction ID</b> works too.</p>
+      <div class="row"><input id="txn" placeholder="Payment ID"><button class="btn ghost" id="recoverBtn">Show my key</button></div>
       <div class="err" id="err2"></div>
     </details>
 
-    <p class="small">✅ Payments are handled by PayPal. RyzeX never sees your card. · Not happy? Full refund within 3 days: message us on <a href="https://discord.gg/mBEDWzEGN">Discord</a>. · Prefer to buy on Discord? That works too.</p>
+    <p class="small">✅ Payments are handled by Ziina, a licensed UAE payment company. RyzeX never sees your card. · Not happy? Full refund within 3 days: message us on <a href="https://discord.gg/mBEDWzEGN">Discord</a>. · Prefer to buy on Discord? That works too.</p>
   </div>
 
   <div class="card done" id="done">
@@ -89,7 +91,7 @@ summary { cursor: pointer; color: var(--text); font-weight: 600; }
       <li>Click <b>Premium</b> → <b>I have a key</b></li>
       <li>Paste the key and press <b>Unlock</b></li>
     </ol>
-    <p class="hint">📸 Take a screenshot of this key or save it somewhere. You can also get it again anytime with your PayPal Transaction ID: <b id="txnOut"></b></p>
+    <p class="hint">📸 Take a screenshot of this key or save it somewhere. You can also get it again anytime with your payment ID: <b id="txnOut"></b></p>
   </div>
 </div>
 
@@ -130,26 +132,40 @@ $('#recoverBtn').onclick = async () => {
   } catch { $('#err2').textContent = 'Could not connect. Try again.'; }
 };
 
-(async () => {
+const PRICES = { m1: 8, m6: 15, life: 25 };
+const setPrice = () => { $('#payBtn').textContent = `💳 Pay $${PRICES[plan]} · card / Apple Pay`; };
+document.querySelectorAll('.plan').forEach(b => b.addEventListener('click', setPrice));
+setPrice();
+const post = async (path, body) => (await fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })).json();
+
+$('#payBtn').onclick = async () => {
+  if (!pcOk()) { $('#err').textContent = 'Enter your RyzeX PC code first (Settings → Your PC code).'; $('#pc').focus(); return; }
+  $('#payBtn').disabled = true; $('#err').textContent = 'Opening the payment page…';
   try {
-    if (!window.paypal) throw new Error('PayPal did not load');
-    $('#paypal').innerHTML = '';
-    paypal.Buttons({
-      style: { shape: 'pill', color: 'gold', label: 'pay', height: 48 },
-      onClick: (data, actions) => { if (!pcOk()) { $('#err').textContent = 'Enter your RyzeX PC code first (Settings → Your PC code).'; $('#pc').focus(); return actions.reject(); } return actions.resolve(); },
-      createOrder: async () => {
-        const r = await (await fetch(API + '/create-order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ plan, pc: pcVal() }) })).json();
-        if (!r.id) { $('#err').textContent = r.error || 'Could not start the payment.'; throw new Error('no order'); }
-        return r.id;
-      },
-      onApprove: async (data) => {
-        $('#err').textContent = 'Payment received, making your key…';
-        const r = await (await fetch(API + '/capture-order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orderID: data.orderID }) })).json();
-        if (r.key) showKey(r); else $('#err').textContent = r.error || 'Something went wrong. Message us on Discord with your PayPal Transaction ID.';
-      },
-      onError: () => { $('#err').textContent = 'The payment didn\'t go through. Nothing was charged. Try again.'; },
-    }).render('#paypal');
-  } catch (e) { console.error('RyzeX shop:', e); $('#paypal').innerHTML = '<div class="hint">Payments are not available right now. You can still buy on <a href="https://discord.gg/mBEDWzEGN">Discord</a>.</div>'; }
+    const r = await post('/ziina/start', { plan, pc: pcVal() });
+    if (r.url) { location.href = r.url; return; }
+    $('#err').textContent = r.error || 'Could not start the payment.';
+  } catch { $('#err').textContent = 'Could not connect. Try again.'; }
+  $('#payBtn').disabled = false;
+};
+
+// Coming back from Ziina
+if (q.get('failed')) $('#err').textContent = 'The payment didn\'t go through. Nothing was charged. Try again.';
+(async () => {
+  try { const c = await (await fetch(API + '/config')).json(); if (c.test) $('#testNote').style.display = 'block'; if (c.pay === 'off') { $('#pay').innerHTML = '<div class="hint">Payments are not available right now. You can still buy on <a href="https://discord.gg/mBEDWzEGN">Discord</a>.</div>'; } } catch { }
+  const id = q.get('paid');
+  if (!id) return;
+  try { localStorage.setItem('ryzex.lastPay', id); } catch { }
+  $('#err').textContent = 'Payment received, making your key…';
+  for (let i = 0; i < 10; i++) {
+    try {
+      const r = await post('/ziina/finish', { id });
+      if (r.key) { history.replaceState(null, '', location.pathname + '?paid=' + encodeURIComponent(id)); return showKey(r); }
+      if (!r.pending) { $('#err').textContent = r.error || 'Something went wrong. Message us on Discord with your payment ID: ' + id; return; }
+    } catch { }
+    await new Promise(res => setTimeout(res, 3000));
+  }
+  $('#err').textContent = 'Your payment is still being checked. Come back in a few minutes and use "Lost your key?" with this payment ID: ' + id;
 })();
 </script>
 </body>
