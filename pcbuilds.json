@@ -1,0 +1,89 @@
+{
+  "updated": "2026-12-30",
+  "note": "Prices are estimates in US dollars (before tax). Each country has a rate and a multiplier for local taxes and import costs. Update this file on GitHub to change prices without a new RyzeX release.",
+  "countries": [
+    { "id": "ae", "name": "United Arab Emirates", "cur": "AED", "rate": 3.67, "mult": 1.05, "stores": [ { "name": "Amazon.ae", "url": "https://www.amazon.ae/s?k={q}" }, { "name": "Noon", "url": "https://www.noon.com/uae-en/search/?q={q}" } ] },
+    { "id": "sa", "name": "Saudi Arabia", "cur": "SAR", "rate": 3.75, "mult": 1.12, "stores": [ { "name": "Amazon.sa", "url": "https://www.amazon.sa/s?k={q}" }, { "name": "Noon", "url": "https://www.noon.com/saudi-en/search/?q={q}" } ] },
+    { "id": "eg", "name": "Egypt", "cur": "EGP", "rate": 50, "mult": 1.45, "stores": [ { "name": "Amazon.eg", "url": "https://www.amazon.eg/s?k={q}" }, { "name": "Noon", "url": "https://www.noon.com/egypt-en/search/?q={q}" } ] },
+    { "id": "ma", "name": "Morocco", "cur": "MAD", "rate": 10, "mult": 1.35, "stores": [ { "name": "Jumia", "url": "https://www.jumia.ma/catalog/?q={q}" }, { "name": "Amazon.fr", "url": "https://www.amazon.fr/s?k={q}" } ] },
+    { "id": "us", "name": "United States", "cur": "USD", "rate": 1, "mult": 1.0, "stores": [ { "name": "Amazon", "url": "https://www.amazon.com/s?k={q}" }, { "name": "Newegg", "url": "https://www.newegg.com/p/pl?d={q}" } ] },
+    { "id": "ca", "name": "Canada", "cur": "CAD", "rate": 1.38, "mult": 1.05, "stores": [ { "name": "Amazon.ca", "url": "https://www.amazon.ca/s?k={q}" }, { "name": "Newegg", "url": "https://www.newegg.ca/p/pl?d={q}" } ] },
+    { "id": "gb", "name": "United Kingdom", "cur": "GBP", "rate": 0.79, "mult": 1.12, "stores": [ { "name": "Amazon.co.uk", "url": "https://www.amazon.co.uk/s?k={q}" }, { "name": "Scan", "url": "https://www.scan.co.uk/search?q={q}" } ] },
+    { "id": "fr", "name": "France", "cur": "EUR", "rate": 0.93, "mult": 1.15, "stores": [ { "name": "Amazon.fr", "url": "https://www.amazon.fr/s?k={q}" }, { "name": "LDLC", "url": "https://www.ldlc.com/recherche/{q}/" } ] },
+    { "id": "de", "name": "Germany", "cur": "EUR", "rate": 0.93, "mult": 1.12, "stores": [ { "name": "Amazon.de", "url": "https://www.amazon.de/s?k={q}" }, { "name": "Alternate", "url": "https://www.alternate.de/listing.xhtml?q={q}" } ] },
+    { "id": "es", "name": "Spain", "cur": "EUR", "rate": 0.93, "mult": 1.15, "stores": [ { "name": "Amazon.es", "url": "https://www.amazon.es/s?k={q}" }, { "name": "PcComponentes", "url": "https://www.pccomponentes.com/buscar/?query={q}" } ] },
+    { "id": "it", "name": "Italy", "cur": "EUR", "rate": 0.93, "mult": 1.16, "stores": [ { "name": "Amazon.it", "url": "https://www.amazon.it/s?k={q}" } ] },
+    { "id": "pt", "name": "Portugal", "cur": "EUR", "rate": 0.93, "mult": 1.17, "stores": [ { "name": "Amazon.es", "url": "https://www.amazon.es/s?k={q}" }, { "name": "Worten", "url": "https://www.worten.pt/search?query={q}" } ] },
+    { "id": "nl", "name": "Netherlands", "cur": "EUR", "rate": 0.93, "mult": 1.14, "stores": [ { "name": "Amazon.nl", "url": "https://www.amazon.nl/s?k={q}" }, { "name": "Alternate", "url": "https://www.alternate.nl/listing.xhtml?q={q}" } ] },
+    { "id": "tr", "name": "Turkey", "cur": "TRY", "rate": 36, "mult": 1.45, "stores": [ { "name": "Amazon.com.tr", "url": "https://www.amazon.com.tr/s?k={q}" }, { "name": "Hepsiburada", "url": "https://www.hepsiburada.com/ara?q={q}" } ] },
+    { "id": "br", "name": "Brazil", "cur": "BRL", "rate": 5.5, "mult": 1.7, "stores": [ { "name": "Amazon.com.br", "url": "https://www.amazon.com.br/s?k={q}" }, { "name": "KaBuM!", "url": "https://www.kabum.com.br/busca/{q}" } ] },
+    { "id": "other", "name": "Other country", "cur": "USD", "rate": 1, "mult": 1.15, "stores": [ { "name": "Amazon", "url": "https://www.amazon.com/s?k={q}" } ] }
+  ],
+  "builds": [
+    { "id": "starter", "name": "Starter", "good": "1080p in Performance mode, great with a 144 Hz monitor",
+      "parts": [
+        { "type": "CPU", "name": "AMD Ryzen 5 5600", "usd": 95, "q": "AMD Ryzen 5 5600" },
+        { "type": "Motherboard", "name": "B550M motherboard", "usd": 90, "q": "B550M motherboard" },
+        { "type": "RAM", "name": "16 GB DDR4-3200 (2 x 8 GB)", "usd": 60, "q": "16GB DDR4 3200 2x8GB" },
+        { "type": "Graphics card", "name": "AMD Radeon RX 6600 8 GB", "usd": 200, "q": "RX 6600 8GB" },
+        { "type": "SSD", "name": "1 TB NVMe SSD", "usd": 65, "q": "1TB NVMe SSD" },
+        { "type": "Power supply", "name": "550 W 80+ Bronze", "usd": 55, "q": "550W 80 Plus Bronze power supply" },
+        { "type": "Case", "name": "Airflow case (mesh front)", "usd": 55, "q": "mesh airflow PC case" }
+      ] },
+    { "id": "sweet", "name": "Sweet spot", "good": "1080p competitive settings, smooth on a 165 to 240 Hz monitor",
+      "parts": [
+        { "type": "CPU", "name": "AMD Ryzen 5 7600", "usd": 180, "q": "AMD Ryzen 5 7600" },
+        { "type": "Motherboard", "name": "B650M motherboard", "usd": 120, "q": "B650M motherboard" },
+        { "type": "RAM", "name": "32 GB DDR5-6000 (2 x 16 GB)", "usd": 150, "q": "32GB DDR5 6000 2x16GB" },
+        { "type": "Graphics card", "name": "NVIDIA GeForce RTX 5060 8 GB", "usd": 300, "q": "RTX 5060" },
+        { "type": "SSD", "name": "1 TB NVMe Gen4 SSD", "usd": 70, "q": "1TB NVMe Gen4 SSD" },
+        { "type": "Power supply", "name": "650 W 80+ Gold", "usd": 80, "q": "650W 80 Plus Gold power supply" },
+        { "type": "Case", "name": "Airflow case (mesh front)", "usd": 70, "q": "mesh airflow PC case" }
+      ] },
+    { "id": "comp", "name": "Competitive", "good": "Very high FPS for 240 Hz, and good-looking graphics in DirectX 12",
+      "parts": [
+        { "type": "CPU", "name": "AMD Ryzen 7 7800X3D", "usd": 380, "q": "AMD Ryzen 7 7800X3D" },
+        { "type": "CPU cooler", "name": "Tower air cooler", "usd": 40, "q": "tower CPU air cooler AM5" },
+        { "type": "Motherboard", "name": "B650 motherboard", "usd": 150, "q": "B650 motherboard AM5" },
+        { "type": "RAM", "name": "32 GB DDR5-6000 CL30 (2 x 16 GB)", "usd": 160, "q": "32GB DDR5 6000 CL30 2x16GB" },
+        { "type": "Graphics card", "name": "NVIDIA GeForce RTX 5070 12 GB", "usd": 550, "q": "RTX 5070" },
+        { "type": "SSD", "name": "2 TB NVMe Gen4 SSD", "usd": 120, "q": "2TB NVMe Gen4 SSD" },
+        { "type": "Power supply", "name": "750 W 80+ Gold", "usd": 100, "q": "750W 80 Plus Gold power supply" },
+        { "type": "Case", "name": "Airflow case (mesh front)", "usd": 90, "q": "mesh airflow PC case" }
+      ] },
+    { "id": "pro", "name": "Pro", "good": "Top FPS for 240 to 360 Hz, and 1440p with high settings",
+      "parts": [
+        { "type": "CPU", "name": "AMD Ryzen 7 9800X3D", "usd": 470, "q": "AMD Ryzen 7 9800X3D" },
+        { "type": "CPU cooler", "name": "Dual-tower air cooler", "usd": 60, "q": "dual tower CPU cooler AM5" },
+        { "type": "Motherboard", "name": "B850 motherboard", "usd": 200, "q": "B850 motherboard" },
+        { "type": "RAM", "name": "32 GB DDR5-6000 CL30 (2 x 16 GB)", "usd": 160, "q": "32GB DDR5 6000 CL30 2x16GB" },
+        { "type": "Graphics card", "name": "NVIDIA GeForce RTX 5070 Ti 16 GB", "usd": 800, "q": "RTX 5070 Ti" },
+        { "type": "SSD", "name": "2 TB NVMe Gen4 SSD", "usd": 130, "q": "2TB NVMe Gen4 SSD" },
+        { "type": "Power supply", "name": "850 W 80+ Gold (ATX 3.1)", "usd": 120, "q": "850W 80 Plus Gold ATX 3.1" },
+        { "type": "Case", "name": "Airflow case (mesh front)", "usd": 110, "q": "mesh airflow PC case" }
+      ] },
+    { "id": "max", "name": "No limits", "good": "The best for Fortnite: max FPS for 360 Hz+, or 1440p and 4K with epic settings",
+      "parts": [
+        { "type": "CPU", "name": "AMD Ryzen 7 9800X3D", "usd": 470, "q": "AMD Ryzen 7 9800X3D" },
+        { "type": "CPU cooler", "name": "360 mm liquid cooler", "usd": 130, "q": "360mm AIO liquid cooler" },
+        { "type": "Motherboard", "name": "X870 motherboard", "usd": 280, "q": "X870 motherboard" },
+        { "type": "RAM", "name": "32 GB DDR5-6000 CL30 (2 x 16 GB)", "usd": 160, "q": "32GB DDR5 6000 CL30 2x16GB" },
+        { "type": "Graphics card", "name": "NVIDIA GeForce RTX 5080 16 GB", "usd": 1100, "q": "RTX 5080" },
+        { "type": "SSD", "name": "2 TB NVMe Gen4 SSD", "usd": 160, "q": "2TB NVMe Gen4 SSD" },
+        { "type": "Power supply", "name": "1000 W 80+ Gold (ATX 3.1)", "usd": 170, "q": "1000W 80 Plus Gold ATX 3.1" },
+        { "type": "Case", "name": "Airflow case (mesh front)", "usd": 140, "q": "mesh airflow PC case" }
+      ] }
+  ],
+  "gear": [
+    { "max": "sweet", "items": [
+      { "type": "Monitor", "name": "24\" 1080p 180 Hz IPS", "usd": 130, "q": "24 inch 1080p 180Hz IPS monitor" },
+      { "type": "Mouse", "name": "Light gaming mouse (under 70 g)", "usd": 40, "q": "lightweight gaming mouse" },
+      { "type": "Keyboard", "name": "Mechanical keyboard (TKL or 65%)", "usd": 50, "q": "TKL mechanical gaming keyboard" },
+      { "type": "Headset", "name": "Gaming headset", "usd": 50, "q": "gaming headset" } ] },
+    { "max": "max", "items": [
+      { "type": "Monitor", "name": "24.5\" 1080p 240 Hz", "usd": 200, "q": "24.5 inch 1080p 240Hz monitor" },
+      { "type": "Mouse", "name": "Light wireless gaming mouse (under 60 g)", "usd": 90, "q": "lightweight wireless gaming mouse" },
+      { "type": "Keyboard", "name": "Rapid trigger keyboard (65% or TKL)", "usd": 100, "q": "rapid trigger keyboard" },
+      { "type": "Headset", "name": "Gaming headset", "usd": 80, "q": "gaming headset" } ] }
+  ]
+}

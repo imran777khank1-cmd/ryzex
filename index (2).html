@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="logo.png">
+<title>RyzeX</title>
+<meta name="description" content="RyzeX 6.0: 82 one-click Windows tweaks for Fortnite players, live monitor, real FPS test and 32 crosshairs. No macros, no cheats. Lower input delay, steadier ping, smoother frames. Every change can be undone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:ital,wght@0,700;0,800;1,800;1,900&display=swap">
+<style>
+/* Layout: one long dusk-to-night scroll. Hero sits on the horizon (sun + neon grid), sections get darker as you go down. */
+:root {
+  --night: #0d0618;
+  --dusk: #1a0b2e;
+  --panel: #1f1036;
+  --panel-2: #29144a;
+  --line: rgba(255, 160, 210, .14);
+  --line-strong: rgba(255, 150, 200, .3);
+  --text: #fff3f9;
+  --muted: #c2abd4;
+  --dim: #8a74a0;
+  --sun1: #ffd36e;
+  --sun2: #ff8a4c;
+  --sun3: #ff3d9a;
+  --ok: #6ef0a8;
+  --sun: linear-gradient(100deg, var(--sun1), var(--sun2) 45%, var(--sun3));
+  --display: "Inter Tight", "Inter", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--night); color: var(--text); font-family: var(--body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+html { overflow-x: clip; }
+a { color: inherit; }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: 1140px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.grad { background: var(--sun); -webkit-background-clip: text; background-clip: text; color: transparent; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.08; }
+p { margin: 0; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--sun2); }
+
+/* ------------------------------------------------ buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 52px; padding: 0 26px; border-radius: 14px; font-weight: 700; font-size: 15px; text-decoration: none; transition: transform .25s var(--ease), box-shadow .3s, background .3s; white-space: nowrap; position: relative; overflow: hidden; }
+.btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+.btn-sun { background: var(--sun); color: #2a0a1c; box-shadow: 0 10px 34px rgba(255, 80, 140, .4); }
+.btn-sun:hover { transform: translateY(-2px); box-shadow: 0 14px 44px rgba(255, 110, 90, .55); }
+.btn-sun::after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent); transform: skewX(-20deg); animation: shine 4s ease-in-out infinite; }
+@keyframes shine { 0%, 62% { left: -60%; } 100% { left: 130%; } }
+.btn-ghost { background: rgba(255, 255, 255, .06); border: 1px solid var(--line-strong); color: var(--text); }
+.btn-ghost:hover { background: rgba(255, 255, 255, .12); transform: translateY(-2px); }
+.btn small { font-weight: 600; opacity: .75; }
+:focus-visible { outline: 2px solid var(--sun1); outline-offset: 3px; border-radius: 8px; }
+
+/* ------------------------------------------------ nav */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(13, 6, 24, .72); backdrop-filter: blur(16px) saturate(140%); border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 21; background: var(--night); }
+.nav .wrap { display: flex; align-items: center; gap: 24px; height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand img { width: 38px; height: 38px; border-radius: 10px; box-shadow: 0 4px 18px rgba(255, 70, 150, .45); }
+.brand span { font-family: var(--display); font-weight: 900; font-style: italic; font-size: 24px; letter-spacing: .01em; }
+.nav-links { display: flex; gap: 26px; margin-left: auto; font-size: 14px; font-weight: 600; color: var(--muted); }
+.nav-links a { text-decoration: none; transition: color .2s; }
+.nav-links a:hover { color: var(--text); }
+.nav .btn { height: 42px; padding: 0 18px; font-size: 14px; border-radius: 12px; }
+
+/* ------------------------------------------------ hero */
+.hero { position: relative; overflow: hidden; padding-block: 72px 0; background: radial-gradient(120% 80% at 50% 100%, #5a1550 0%, #2a0d45 38%, var(--night) 75%); }
+.hero-sun { position: absolute; left: 50%; top: 330px; width: 620px; height: 620px; margin-left: -310px; border-radius: 50%; background: linear-gradient(to bottom, #ffe27a, #ff8a4c 50%, #ff3d9a 80%); -webkit-mask: linear-gradient(#000 0 46%, transparent 46%), repeating-linear-gradient(to bottom, #000 0 20px, transparent 20px 30px); -webkit-mask-composite: source-over; mask: linear-gradient(#000 0 46%, transparent 46%), repeating-linear-gradient(to bottom, #000 0 20px, transparent 20px 30px); opacity: .42; filter: blur(.2px); animation: rise 1.6s var(--ease) both; }
+.hero-glow { position: absolute; left: 50%; top: 320px; width: 900px; height: 500px; margin-left: -450px; background: radial-gradient(closest-side, rgba(255, 120, 90, .45), transparent); filter: blur(30px); }
+@keyframes rise { from { transform: translateY(90px); opacity: 0; } }
+.hero-grid { position: absolute; left: -50%; right: -50%; bottom: 0; height: 46%; background-image: linear-gradient(rgba(255, 80, 170, .35) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 80, 170, .35) 1px, transparent 1px); background-size: 64px 64px; transform: perspective(520px) rotateX(64deg); transform-origin: top; mask-image: linear-gradient(to bottom, transparent, #000 25%); animation: grid 3.5s linear infinite; }
+@keyframes grid { to { background-position: 0 64px; } }
+.hero .wrap { position: relative; text-align: center; }
+.hero h1 { font-size: clamp(44px, 8vw, 92px); font-weight: 900; font-style: italic; letter-spacing: -.02em; }
+.hero h1 .l2 { display: block; }
+.hero .lead { font-size: clamp(17px, 2.2vw, 20px); color: #f1d9ea; max-width: 620px; margin: 22px auto 34px; }
+.hero .ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.hero .note { font-size: 13px; color: var(--muted); margin-top: 16px; }
+.shot { position: relative; margin: 60px auto 0; max-width: 1000px; border-radius: 18px 18px 0 0; padding: 10px 10px 0; background: linear-gradient(180deg, rgba(255, 160, 120, .35), rgba(255, 61, 154, .12) 60%, transparent); box-shadow: 0 -20px 80px rgba(255, 80, 140, .25); }
+.shot img { border-radius: 12px 12px 0 0; width: 100%; aspect-ratio: 1180 / 740; object-fit: cover; object-position: top; }
+
+/* ------------------------------------------------ trust strip */
+.safe-line { margin: 14px 0 26px; font-size: 15px; color: var(--muted); }
+.safe-line b { color: var(--text, #fff); }
+.trust { border-block: 1px solid var(--line); background: var(--dusk); }
+.trust .wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 38px; padding-block: 22px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.trust span { display: inline-flex; align-items: center; gap: 8px; }
+.trust svg { width: 17px; height: 17px; color: var(--ok); }
+
+/* ------------------------------------------------ sections */
+section { padding-block: 100px; }
+.sec-head { max-width: 640px; margin-bottom: 48px; }
+.sec-head h2 { font-size: clamp(32px, 4.6vw, 50px); font-weight: 800; letter-spacing: -.015em; margin-top: 12px; }
+.sec-head p { color: var(--muted); margin-top: 14px; font-size: 17px; }
+
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.feat { padding: 26px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); transition: transform .35s var(--ease), border-color .3s; min-width: 0; }
+.feat:hover { transform: translateY(-4px); border-color: var(--line-strong); }
+.feat .ic { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; background: linear-gradient(140deg, rgba(255, 138, 76, .25), rgba(255, 61, 154, .2)); color: var(--sun1); }
+.feat .ic svg { width: 22px; height: 22px; }
+.feat h3 { font-size: 20px; font-weight: 800; margin-top: 18px; }
+.feat p { color: var(--muted); font-size: 15px; margin-top: 8px; }
+.feat ul { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 14px; color: #e6d4ee; }
+.feat li { display: flex; gap: 8px; }
+.feat li::before { content: ""; flex-shrink: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--sun2); margin-top: 9px; }
+
+/* scan spotlight */
+.spot { display: grid; grid-template-columns: 1fr 1.25fr; gap: 56px; align-items: center; }
+.spot .txt { min-width: 0; }
+.spot h2 { font-size: clamp(32px, 4.4vw, 48px); font-weight: 800; margin-top: 12px; }
+.spot p { color: var(--muted); font-size: 17px; margin-top: 16px; }
+.checks { margin-top: 24px; display: grid; gap: 10px; }
+.check { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; }
+.check b { color: var(--text); }
+.check .d { flex-shrink: 0; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-size: 12px; font-weight: 800; }
+.d.bad { background: rgba(255, 90, 106, .18); color: #ff8a98; }
+.d.warn { background: rgba(255, 179, 92, .18); color: var(--sun1); }
+.frame { border-radius: 16px; padding: 8px; background: linear-gradient(140deg, rgba(255, 160, 120, .4), rgba(255, 61, 154, .25)); box-shadow: 0 30px 80px rgba(0, 0, 0, .5), 0 0 60px rgba(255, 80, 140, .2); min-width: 0; }
+.frame img { border-radius: 10px; width: 100%; }
+
+/* gallery */
+.gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.gallery figure { margin: 0; min-width: 0; }
+.gallery figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
+.gallery figcaption b { color: var(--text); }
+
+/* honest */
+.honest { background: linear-gradient(180deg, var(--night), var(--dusk)); }
+.honest-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.hcol { padding: 28px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); min-width: 0; }
+.hcol h3 { font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+.hcol h3 svg { width: 20px; height: 20px; }
+.hcol.yes h3 svg { color: var(--ok); }
+.hcol.no h3 svg { color: #ff8a98; }
+.hcol ul { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 15px; color: #e6d4ee; }
+.hcol li { padding-left: 18px; position: relative; }
+.hcol li::before { content: ""; position: absolute; left: 0; top: 10px; width: 7px; height: 7px; border-radius: 2px; background: var(--dim); }
+
+/* pricing */
+.pricing { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 880px; }
+.plan { padding: 32px; border-radius: 22px; background: var(--panel); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.plan.pro { background: linear-gradient(160deg, #3b1450, #2a0f45 55%, #4a1a3c); border-color: rgba(255, 150, 110, .45); box-shadow: 0 20px 70px rgba(255, 80, 140, .2); position: relative; }
+.plan.pro::before { content: "Best value for players"; position: absolute; top: -13px; left: 28px; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 99px; background: var(--sun); color: #2a0a1c; }
+.plan h3 { font-size: 22px; font-weight: 800; }
+.price { font-family: var(--display); font-weight: 800; font-size: 52px; line-height: 1; font-variant-numeric: tabular-nums; }
+.price small { font-family: var(--body); font-size: 16px; color: var(--muted); font-weight: 600; }
+.plan ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; font-size: 15px; flex: 1; }
+.plan li { display: flex; gap: 10px; }
+.plan li svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--ok); margin-top: 3px; }
+.plan .btn { width: 100%; }
+.plan .fine { font-size: 13px; color: var(--muted); text-align: center; }
+
+/* faq */
+.faq { max-width: 780px; display: grid; gap: 10px; }
+.faq details { border-radius: 14px; background: var(--panel); border: 1px solid var(--line); padding: 0 22px; transition: border-color .3s; }
+.faq details[open] { border-color: var(--line-strong); }
+.faq summary { cursor: pointer; list-style: none; padding: 18px 0; font-weight: 700; font-size: 16px; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-size: 22px; line-height: 1; color: var(--sun2); transition: transform .3s var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { color: var(--muted); padding-bottom: 18px; font-size: 15px; }
+.faq details p + p { margin-top: -8px; }
+
+/* final cta */
+.final { text-align: center; position: relative; overflow: hidden; background: radial-gradient(80% 100% at 50% 110%, #6a1a55, var(--night) 70%); }
+.final h2 { font-size: clamp(36px, 6vw, 68px); font-weight: 900; font-style: italic; }
+.final p { color: #f1d9ea; margin: 16px auto 30px; max-width: 520px; font-size: 18px; }
+.final .ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+footer { border-top: 1px solid var(--line); padding-block: 34px; font-size: 13px; color: var(--dim); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 30px; justify-content: space-between; align-items: center; }
+footer .brand span { font-size: 18px; }
+footer .brand img { width: 28px; height: 28px; }
+footer .foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
+footer .foot-links a { color: var(--muted); text-decoration: none; }
+footer .foot-links a:hover { color: var(--text); }
+.faq code { font-size: 13.5px; background: rgba(255,255,255,.07); padding: 2px 6px; border-radius: 6px; }
+
+/* reveal */
+.reveal { animation: up .8s var(--ease) both; }
+@keyframes up { from { opacity: .001; transform: translateY(24px); } }
+
+/* ------------------------------------------------ responsive */
+@media (max-width: 900px) {
+  .features { grid-template-columns: 1fr 1fr; }
+  .spot { grid-template-columns: 1fr; gap: 34px; }
+  .nav-links { display: none; }
+  .nav .btn { margin-left: auto; }
+}
+@media (max-width: 620px) {
+  section { padding-block: 70px; }
+  .features, .gallery, .honest-grid, .pricing { grid-template-columns: 1fr; }
+  .hero { padding-block: 48px 0; }
+  .hero-sun { width: 420px; height: 420px; margin-left: -210px; top: 520px; opacity: .3; }
+  .btn { width: 100%; }
+  .nav .btn { width: auto; }
+  .shot { margin-top: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+/* reviews */
+.rv-stars { color: rgba(255, 255, 255, .18); letter-spacing: 2px; }
+.rv-stars .on { color: var(--sun1); text-shadow: 0 0 10px rgba(255, 211, 110, .45); }
+.rv-big { display: inline-flex; align-items: center; gap: 12px; margin-top: 14px; font-size: 18px; }
+.rv-big .rv-stars { font-size: 26px; }
+.rv-big b { font-family: var(--display); font-size: 30px; }
+.rv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.rv-card { padding: 20px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+.rv-card p { margin: 0; color: var(--text); line-height: 1.55; overflow-wrap: anywhere; }
+.rv-by { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--muted); margin-top: auto; }
+.rv-by b { color: var(--text); }
+
+/* ================================================ RyzeX 6 site: scroll effects */
+.progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; z-index: 40; background: var(--sun); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); box-shadow: 0 0 14px rgba(255, 90, 150, .8); }
+.pill-new { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 99px; font-size: 13px; font-weight: 600; color: var(--text); text-decoration: none; background: rgba(255, 255, 255, .06); border: 1px solid var(--line-strong); margin-bottom: 18px; backdrop-filter: blur(8px); transition: background .3s; }
+.pill-new:hover { background: rgba(255, 255, 255, .12); }
+.pill-new b { padding: 3px 10px; border-radius: 99px; background: var(--sun); color: #2a0a1c; font-size: 11px; letter-spacing: .06em; }
+.hero-sun { translate: 0 calc(var(--sy, 0) * .35px); }
+.hero-glow { translate: 0 calc(var(--sy, 0) * .2px); }
+.hero h1, .hero .lead { translate: 0 calc(var(--sy, 0) * -.12px); }
+.shot-wrap { perspective: 1400px; position: relative; }
+.shot { transform: rotateX(calc(var(--tilt, 1) * 22deg)) scale(calc(1 - var(--tilt, 1) * .06)); transform-origin: 50% 0; transition: transform .1s linear; will-change: transform; }
+.fchip { position: absolute; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 16px; background: rgba(31, 16, 54, .78); border: 1px solid var(--line-strong); backdrop-filter: blur(14px); box-shadow: 0 18px 50px rgba(0, 0, 0, .45); font-size: 13px; font-weight: 600; color: var(--muted); text-align: left; animation: float 6s ease-in-out infinite; }
+.fchip b { display: block; font-family: var(--display); font-size: 22px; line-height: 1.05; color: var(--text); }
+.fchip i { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: linear-gradient(140deg, rgba(255, 138, 76, .3), rgba(255, 61, 154, .28)); color: var(--sun1); flex-shrink: 0; }
+.fchip i svg { width: 20px; height: 20px; }
+.fchip.c1 { left: -4%; top: 22%; }
+.fchip.c2 { right: -5%; top: 12%; animation-delay: -1.5s; }
+.fchip.c3 { left: -2%; top: 62%; animation-delay: -3s; }
+.fchip.c4 { right: -3%; top: 55%; animation-delay: -4.5s; }
+@keyframes float { 50% { transform: translateY(-14px); } }
+
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.stat { text-align: center; padding: 30px 16px; border-radius: 20px; background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .01)); border: 1px solid var(--line); }
+.stat b { display: block; font-family: var(--display); font-weight: 900; font-style: italic; font-size: clamp(44px, 6vw, 68px); line-height: 1; background: var(--sun); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
+.stat span { display: block; margin-top: 10px; color: var(--muted); font-weight: 600; font-size: 15px; }
+
+/* ticker */
+.ticker { overflow: hidden; border-block: 1px solid var(--line); background: var(--dusk); padding-block: 18px; transform: rotate(-1.2deg) scale(1.02); margin-block: 10px; }
+.ticker-in { display: flex; gap: 46px; width: max-content; animation: tick 32s linear infinite; font-family: var(--display); font-weight: 800; font-style: italic; font-size: 22px; text-transform: uppercase; letter-spacing: .02em; color: var(--text); white-space: nowrap; }
+.ticker-in span::after { content: "✦"; margin-left: 46px; color: var(--sun2); font-style: normal; }
+@keyframes tick { to { transform: translateX(-50%); } }
+
+/* stacking pages */
+.stack-sec { padding-block: 40px 60px; }
+.stack-sec .sec-head { margin-inline: auto; text-align: center; }
+.pages { position: relative; }
+.page { position: sticky; top: calc(92px + var(--i, 0) * 22px); min-height: min(560px, calc(100vh - 140px)); margin-bottom: 40px; border-radius: 30px; padding: clamp(26px, 4vw, 52px); display: grid; grid-template-columns: .9fr 1.25fr; gap: clamp(24px, 4vw, 56px); align-items: center; overflow: hidden; border: 1px solid rgba(255, 255, 255, .12); box-shadow: 0 -30px 80px rgba(0, 0, 0, .55); transform-origin: 50% 0; transform: scale(var(--sc, 1)); filter: brightness(var(--br, 1)); will-change: transform, filter; }
+.page::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--pg); }
+.page::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 70% at 85% 30%, rgba(255, 255, 255, .12), transparent 70%); }
+.page.p1 { --pg: linear-gradient(140deg, #3a1060, #1d0a3a 60%, #3d0f45); }
+.page.p2 { --pg: linear-gradient(140deg, #0b3b3a, #0b1f3a 60%, #11264a); }
+.page.p3 { --pg: linear-gradient(140deg, #4a1630, #2a0d3e 55%, #5a2a14); }
+.page.p4 { --pg: linear-gradient(140deg, #0e2f1a, #10233a 60%, #1d3a12); }
+.page.p5 { --pg: linear-gradient(140deg, #3b2a08, #2a1240 60%, #4a1a3c); }
+.page .num { font-family: var(--display); font-weight: 900; font-style: italic; font-size: 14px; letter-spacing: .2em; color: rgba(255, 255, 255, .55); }
+.page h3 { font-size: clamp(30px, 4vw, 46px); font-weight: 900; font-style: italic; letter-spacing: -.01em; margin-top: 12px; }
+.page p { color: #e9d8f2; font-size: 17px; margin-top: 14px; }
+.page ul { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 15px; }
+.page li { display: flex; gap: 10px; align-items: flex-start; }
+.page li svg { width: 18px; height: 18px; color: var(--ok); flex-shrink: 0; margin-top: 3px; }
+.page .tag { display: inline-flex; margin-top: 18px; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 99px; background: rgba(255, 255, 255, .1); color: var(--text); }
+.page .tag.prem { background: var(--sun); color: #2a0a1c; }
+.page .shotx { border-radius: 16px; padding: 7px; background: rgba(255, 255, 255, .1); box-shadow: 0 30px 70px rgba(0, 0, 0, .55); min-width: 0; transform: rotate(var(--rot, 0deg)); transition: transform .6s var(--ease); }
+.page .shotx img { border-radius: 11px; width: 100%; }
+.page:hover .shotx { transform: rotate(0deg) scale(1.02); }
+
+/* also new */
+.also { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 10px; }
+.also div { padding: 20px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); }
+.also b { display: block; font-size: 16px; }
+.also span { display: block; color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+/* spotlight cards */
+.feat, .also div, .stat, .hcol { position: relative; overflow: hidden; }
+.feat::after, .also div::after, .stat::after, .hcol::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 130, 120, .16), transparent 70%); }
+.feat:hover::after, .also div:hover::after, .stat:hover::after, .hcol:hover::after { opacity: 1; }
+.feat .new { position: absolute; top: 18px; right: 18px; font-size: 11px; font-weight: 800; letter-spacing: .08em; padding: 3px 9px; border-radius: 99px; background: var(--sun); color: #2a0a1c; }
+
+/* pricing + faq centered */
+#pricing .sec-head, #faq .sec-head, #features .sec-head, .honest .sec-head { margin-inline: auto; text-align: center; }
+.plan.pro::before { z-index: 2; }
+.plan ul { align-content: start; }
+.nowrap { white-space: nowrap; }
+.pricing { margin-inline: auto; }
+.faq { margin-inline: auto; }
+.plan.pro { isolation: isolate; border-color: transparent; }
+.plan.pro > * { position: relative; z-index: 1; }
+.plan.pro .ring { position: absolute; inset: -1px; z-index: 0; border-radius: 23px; padding: 1.5px; background: conic-gradient(from var(--ang, 0deg), #ffd36e, #ff8a4c, #ff3d9a, #8a4dff, #ffd36e); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: spin 6s linear infinite; pointer-events: none; }
+@property --ang { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes spin { to { --ang: 360deg; } }
+
+/* scroll reveal (only when JS runs, so the page never stays hidden) */
+.js .rv { opacity: 0; transform: translateY(46px) scale(.97); filter: blur(10px); transition: opacity .9s var(--ease), transform .9s var(--ease), filter .9s var(--ease); transition-delay: var(--d, 0s); }
+.js .rv.in { opacity: 1; transform: none; filter: none; }
+.js .rv-l { opacity: 0; transform: translateX(-60px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.js .rv-r { opacity: 0; transform: translateX(60px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.js .rv-l.in, .js .rv-r.in { opacity: 1; transform: none; }
+
+@media (max-width: 1100px) { .fchip { display: none; } }
+@media (max-width: 900px) {
+  .stats { grid-template-columns: 1fr 1fr; }
+  .page { grid-template-columns: 1fr; top: 80px; min-height: 0; }
+  .also { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 620px) {
+  .also { grid-template-columns: 1fr; }
+  .page { position: relative; top: 0; transform: none !important; filter: none !important; margin-bottom: 18px; }
+  .ticker-in { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .rv, .js .rv-l, .js .rv-r { opacity: 1; transform: none; filter: none; }
+  .shot, .page { transform: none !important; filter: none !important; }
+}
+</style>
+</head>
+<body>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-dl" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 14l4-4M3.5 18a9 9 0 1 1 17 0"/></symbol>
+  <symbol id="i-pad" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 9h4M8 7v4M15 10h.01M18 8h.01M17.3 5H6.7a4 4 0 0 0-4 3.6l-.6 6.1A2.8 2.8 0 0 0 7 16.6L9 14.5h6l2 2.1a2.8 2.8 0 0 0 4.9-1.9l-.6-6.1A4 4 0 0 0 17.3 5z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
+  <symbol id="i-broom" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 4l6 6M9 9l6 6M4 20c2-1 4-3 5-6l6 6c-3 1-5 3-6 5z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+  <symbol id="i-win" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.5l7.5-1v7H3zm8.5-1.2L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zm8.5 0H21V21l-9.5-1.3z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7.5"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/></g></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 12h4l2-6 4 12 2-6h6"/></symbol>
+  <symbol id="i-gpu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="6" width="20" height="11" rx="2"/><circle cx="9" cy="11.5" r="2.5"/><path d="M15 10h4M15 13h4M5 17v2"/></g></symbol>
+  <symbol id="i-cog" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></g></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5h16v10H4zM2 19h20"/></symbol>
+</svg>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="logo.png" alt=""><span class="grad">RYZEX</span></a>
+    <div class="nav-links"><a href="#new">What's new</a><a href="#features">Tweaks</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="https://discord.gg/mBEDWzEGN" target="_blank" rel="noopener">Discord</a></div>
+    <a class="btn btn-sun" href="https://github.com/imran777khank1-cmd/ryzex/releases/latest/download/RyzeX.zip"><svg><use href="#i-dl"/></svg>Download free</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-glow"></div>
+  <div class="hero-sun"></div>
+  <div class="hero-grid"></div>
+  <div class="wrap reveal">
+    <a class="pill-new" href="#new"><b>NEW</b>RyzeX 6.0: crosshairs, live monitor, real FPS test →</a>
+    <div class="eyebrow">Windows optimizer for Fortnite players</div>
+    <h1 style="margin-top:16px">Less delay.<span class="l2 grad">More rise.</span></h1>
+    <p class="lead">RyzeX tunes Windows for gaming in one click: lower input delay, steadier ping and smoother frames. Every change is backed up, so you can undo it with one button.</p>
+    <p class="safe-line">🛡️ <b>No macros, no cheats, no game file edits.</b> Your account stays safe.</p>
+    <div class="ctas">
+      <a class="btn btn-sun" href="https://github.com/imran777khank1-cmd/ryzex/releases/latest/download/RyzeX.zip"><svg><use href="#i-dl"/></svg>Download free</a>
+      <a class="btn btn-ghost" href="#pricing"><svg><use href="#i-crown"/></svg>See Premium <small>$8/mo</small></a>
+    </div>
+    <p class="note">Windows 10 &amp; 11 · 64-bit · Free version, no card needed</p>
+    <div class="shot-wrap" id="shotWrap">
+      <div class="fchip c1"><i><svg><use href="#i-bolt"/></svg></i><div><b>82</b>tweaks</div></div>
+      <div class="fchip c2"><i><svg><use href="#i-target"/></svg></i><div><b>32</b>crosshairs</div></div>
+      <div class="fchip c3"><i><svg><use href="#i-undo"/></svg></i><div><b>1 click</b>undo all</div></div>
+      <div class="fchip c4"><i><svg><use href="#i-pulse"/></svg></i><div><b>Live</b>FPS &amp; PC monitor</div></div>
+      <div class="shot"><img src="ui6-home.webp" alt="The RyzeX 6 dashboard with the Optimize now button, an optimization score and your PC's processor, graphics card, memory and display" width="1600" height="1003"></div>
+    </div>
+  </div>
+</header>
+
+<div class="trust">
+  <div class="wrap">
+    <span><svg><use href="#i-undo"/></svg>Every change undoable</span>
+    <span><svg><use href="#i-shield"/></svg>Restore point before changes</span>
+    <span><svg><use href="#i-shield"/></svg>No macros, no cheats</span>
+    <span><svg><use href="#i-check"/></svg>Never turns off your security</span>
+    <span><svg><use href="#i-bolt"/></svg>Most tweaks work without a restart</span>
+  </div>
+</div>
+
+<main>
+<section style="padding-block:80px 70px">
+  <div class="wrap stats">
+    <div class="stat rv"><b data-count="82">82</b><span>tweaks you can undo</span></div>
+    <div class="stat rv" style="--d:.1s"><b data-count="32">32</b><span>crosshairs</span></div>
+    <div class="stat rv" style="--d:.2s"><b data-count="13">13</b><span>themes</span></div>
+    <div class="stat rv" style="--d:.3s"><b data-count="5">5</b><span>languages</span></div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-in">
+  <span>No macros</span><span>No cheats</span><span>Undo everything</span><span>Less delay</span><span>Steadier ping</span><span>Smoother frames</span><span>Made for Fortnite</span>
+  <span>No macros</span><span>No cheats</span><span>Undo everything</span><span>Less delay</span><span>Steadier ping</span><span>Smoother frames</span><span>Made for Fortnite</span>
+</div></div>
+
+<section id="new" class="stack-sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">New in RyzeX 6.0</div>
+      <h2>Scroll through <span class="grad">what's new</span></h2>
+      <p>A brand new look, 13 themes and a lot of new tools.</p>
+    </div>
+    <div class="pages">
+      <article class="page p1" style="--i:0">
+        <div class="rv-l"><div class="num">01 · LIVE MONITOR</div><h3>See your PC <span class="grad">live</span></h3>
+          <p>CPU, graphics card, RAM and internet, updating every 2 seconds. Like Task Manager, but simple.</p>
+          <ul><li><svg><use href="#i-check"/></svg>Top apps using your PC</li><li><svg><use href="#i-check"/></svg>GPU temperature, disk space, uptime</li><li><svg><use href="#i-check"/></svg>Real FPS test: your FPS and 1% lows in Fortnite</li></ul></div>
+        <div class="shotx rv-r" style="--rot:2deg"><img src="ui6-monitor.webp" alt="Live monitor with CPU, GPU, RAM and network graphs, top apps and PC health" width="1600" height="1003" loading="lazy"></div>
+      </article>
+      <article class="page p2" style="--i:1">
+        <div class="rv-l"><div class="num">02 · CROSSHAIR</div><h3><span class="grad">32 crosshairs.</span> Or make your own.</h3>
+          <p>Put a crosshair in the middle of your screen. It's a see-through picture on top: it never touches Fortnite's files or memory.</p>
+          <ul><li><svg><use href="#i-check"/></svg>Cross, dot, circle, T, arrow, box and more</li><li><svg><use href="#i-check"/></svg>Any color, size, gap and outline</li><li><svg><use href="#i-check"/></svg>Hide it any time with Ctrl + Alt + X</li></ul>
+          <span class="tag">10 free · all 32 + editor with Premium</span></div>
+        <div class="shotx rv-r" style="--rot:-2deg"><img src="ui6-crosshair.webp" alt="Crosshair page with a live preview and a grid of crosshair styles" width="1600" height="1003" loading="lazy"></div>
+      </article>
+      <article class="page p3" style="--i:2">
+        <div class="rv-l"><div class="num">03 · PROCESS REDUCER</div><h3>Free your RAM <span class="grad">before you drop</span></h3>
+          <p>See what's eating your memory and close it in one click. Discord, Easy Anti-Cheat and your antivirus are never touched.</p>
+          <ul><li><svg><use href="#i-check"/></svg>RAM bar: Fortnite, Windows, background apps</li><li><svg><use href="#i-check"/></svg>Pick exactly which apps to close</li><li><svg><use href="#i-check"/></svg>Game time mode closes them when Fortnite opens, and reopens them after</li></ul>
+          <span class="tag prem">Game time mode is Premium</span></div>
+        <div class="shotx rv-r" style="--rot:2deg"><img src="ui6-process.webp" alt="Process reducer with a RAM bar and a list of background apps to close" width="1600" height="1003" loading="lazy"></div>
+      </article>
+      <article class="page p4" style="--i:3">
+        <div class="rv-l"><div class="num">04 · GPU</div><h3>Know your <span class="grad">graphics card</span></h3>
+          <p>Live usage, temperature, VRAM and clock speed. RyzeX tells you when your driver is old and opens the official download page.</p>
+          <ul><li><svg><use href="#i-check"/></svg>Make Fortnite use your strong GPU on laptops</li><li><svg><use href="#i-check"/></svg>Fix flicker and stutter</li><li><svg><use href="#i-check"/></svg>Clear the shader cache after updates</li></ul></div>
+        <div class="shotx rv-r" style="--rot:-2deg"><img src="ui6-gpu.webp" alt="GPU page with live usage, temperature, VRAM, clock, driver age and shader cache" width="1600" height="1003" loading="lazy"></div>
+      </article>
+      <article class="page p5" style="--i:4" id="scan">
+        <div class="rv-l"><div class="num">05 · PC SCAN</div><h3>See what's slowing <span class="grad">your</span> PC down</h3>
+          <p>RyzeX checks your setup and gives every problem a Fix button.</p>
+          <ul><li><svg><use href="#i-check"/></svg>Monitor stuck at 60 Hz when it can do more</li><li><svg><use href="#i-check"/></svg>RAM at default speed (XMP / EXPO off)</li><li><svg><use href="#i-check"/></svg>Fortnite on a hard drive, VPN on, 2.4 GHz Wi-Fi</li></ul></div>
+        <div class="shotx rv-r" style="--rot:2deg"><img src="ui6-scan.webp" alt="PC Scan listing problems like a monitor stuck at 60 Hz, each with a fix button" width="1600" height="1003" loading="lazy"></div>
+      </article>
+    </div>
+    <div class="also">
+      <div class="rv"><b>⚡ Ready check</b><span>One click before ranked or a tournament: power, apps, Wi-Fi, temps.</span></div>
+      <div class="rv" style="--d:.08s"><b>🎓 Coaches</b><span>Book a real Fortnite coach and pay safely through RyzeX.</span></div>
+      <div class="rv" style="--d:.16s"><b>🎨 13 themes</b><span>Sunset, Light, Matrix, Gold and more. Pick your look.</span></div>
+      <div class="rv"><b>🔌 Plug-in reminder</b><span>Warns you when your laptop plays Fortnite on battery.</span></div>
+      <div class="rv" style="--d:.08s"><b>🧩 Services page</b><span>Turn down background services you don't need, with undo.</span></div>
+      <div class="rv" style="--d:.16s"><b>📸 Your week</b><span>A picture of your week with RyzeX to share.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">82 tweaks, 10 sections</div>
+      <h2>Everything a <span class="grad"><span class="nowrap">50-step</span> YouTube guide</span> does, in one app</h2>
+      <p>Flip a switch per tweak, or press Optimize and let RyzeX do the whole lot. Each tweak says in plain words what it changes.</p>
+    </div>
+    <div class="features">
+      <div class="feat rv"><div class="ic"><svg><use href="#i-bolt"/></svg></div><h3>Zero Delay</h3><p>Shave input delay off every click and keypress.</p>
+        <ul><li>Game Mode and raw mouse input</li><li>Fortnite high CPU priority</li><li>Game scheduling boost</li></ul></div>
+      <div class="feat rv" style="--d:.08s"><div class="ic"><svg><use href="#i-wifi"/></svg></div><h3>Internet</h3><p>Steadier ping and fewer lag spikes.</p>
+        <ul><li>Network card power saving off</li><li>Fortnite region ping test</li><li>Fastest DNS finder, with undo</li></ul></div>
+      <div class="feat rv" style="--d:.16s"><div class="ic"><svg><use href="#i-gauge"/></svg></div><h3>FPS &amp; Power</h3><p>Keep your CPU and drives at full speed.</p>
+        <ul><li>Ultimate Performance plan</li><li>PCIe full speed</li><li>Game Boost closes background apps</li></ul></div>
+      <div class="feat rv"><span class="new">NEW</span><div class="ic"><svg><use href="#i-gpu"/></svg></div><h3>GPU</h3><p>Make Fortnite use your best graphics card.</p>
+        <ul><li>Main GPU for Fortnite</li><li>Flicker &amp; stutter fix</li><li>Driver age check</li></ul></div>
+      <div class="feat rv" style="--d:.08s"><span class="new">NEW</span><div class="ic"><svg><use href="#i-cog"/></svg></div><h3>Services</h3><p>Background services you don't need, turned down.</p>
+        <ul><li>Shows what each one does</li><li>Never touches security</li><li>One-click undo</li></ul></div>
+      <div class="feat rv" style="--d:.16s"><div class="ic"><svg><use href="#i-laptop"/></svg></div><h3>Laptop</h3><p>Gaming laptops get their own page.</p>
+        <ul><li>Best power mode on charger</li><li>Battery health</li><li>Your brand's performance mode</li></ul></div>
+      <div class="feat rv"><div class="ic"><svg><use href="#i-pad"/></svg></div><h3>Controller, mouse &amp; keyboard</h3><p>Xbox, PS4 and PS5 controllers, plus mouse tests.</p>
+        <ul><li>Controller never sleeps</li><li>Stick drift &amp; polling rate test</li><li>Mouse acceleration off</li></ul></div>
+      <div class="feat rv" style="--d:.08s"><div class="ic"><svg><use href="#i-spark"/></svg></div><h3>Graphics</h3><p>Fortnite presets in one click.</p>
+        <ul><li>Competitive, Max FPS, Balanced, Quality</li><li>FPS capped to your monitor</li><li>Refresh-rate fixer (60 → 144/165 Hz)</li></ul></div>
+      <div class="feat rv" style="--d:.16s"><div class="ic"><svg><use href="#i-broom"/></svg></div><h3>Debloat</h3><p>Clear out what runs behind your game.</p>
+        <ul><li>Ads, telemetry and widgets off</li><li>Startup apps manager</li><li>Junk-file cleaner</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="honest">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">No fake promises</div>
+      <h2>What RyzeX does, and what it won't</h2>
+      <p>Most "FPS boosters" promise +200 FPS and zero ping. Here's the honest version.</p>
+    </div>
+    <div class="honest-grid">
+      <div class="hcol yes rv-l"><h3><svg><use href="#i-check"/></svg>RyzeX does</h3>
+        <ul>
+          <li>Turn off the power saving, background junk and settings that add delay and stutter</li>
+          <li>Back up every setting before changing it, and make a restore point</li>
+          <li>Explain each tweak, so you know what changed</li>
+          <li>Point out the big wins outside Windows: Ethernet, XMP, Reflex, 144 Hz</li>
+        </ul></div>
+      <div class="hcol no rv-r"><h3><svg><use href="#i-x"/></svg>RyzeX won't</h3>
+        <ul>
+          <li>Promise a fixed FPS number. Results depend on your PC</li>
+          <li>Add macros or cheats, or touch Fortnite's game files</li>
+          <li>Turn off Windows Defender, updates or other security</li>
+          <li>Install unsigned drivers. The optional 1 ms controller mode uses a Microsoft-signed driver, only if you turn it on, and you can remove it anytime</li>
+          <li>Pretend DNS changes or "ping boosters" lower game ping</li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" style="padding-top:0" hidden>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Reviews</div>
+      <h2>What players say</h2>
+      <p id="rvSummary">Real ratings sent from inside the RyzeX app.</p>
+    </div>
+    <div class="rv-grid" id="rvGrid"></div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Pricing</div>
+      <h2>Start free. <span class="grad">Go Premium</span> when you want more.</h2>
+      <p>No account needed. Try Premium free for 1 day inside the app, then pay by card or Apple Pay and get your key instantly.</p>
+    </div>
+    <div class="pricing">
+      <div class="plan rv-l">
+        <h3>Free</h3>
+        <div class="price">$0</div>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>Game Mode, raw mouse, GPU scheduling</li>
+          <li><svg><use href="#i-check"/></svg>Debloat: ads, telemetry, background apps</li>
+          <li><svg><use href="#i-check"/></svg>PC Scan, ping test, refresh-rate fixer</li>
+          <li><svg><use href="#i-check"/></svg>Live monitor, real FPS test, ready check</li>
+          <li><svg><use href="#i-check"/></svg>10 crosshairs</li>
+          <li><svg><use href="#i-check"/></svg>Balanced &amp; Quality Fortnite presets</li>
+          <li><svg><use href="#i-check"/></svg>Startup manager, Game Boost, junk cleaner</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://github.com/imran777khank1-cmd/ryzex/releases/latest/download/RyzeX.zip"><svg><use href="#i-dl"/></svg>Download free</a>
+        <p class="fine">Direct download. No email, no card.</p>
+      </div>
+      <div class="plan pro rv-r">
+        <span class="ring" aria-hidden="true"></span>
+        <h3>Premium</h3>
+        <div class="price">$8 <small>/ month</small></div>
+        <p class="fine" style="text-align:left;margin-top:-8px">or <b style="color:var(--sun1)">$15 for 6 months</b> · <b style="color:var(--sun1)">$25 lifetime</b> (pay once, keep it)</p>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>Everything in Free</li>
+          <li><svg><use href="#i-check"/></svg>16 extra tweaks: Fortnite high priority, game scheduling boost and more</li>
+          <li><svg><use href="#i-check"/></svg>Network card &amp; Wi-Fi power saving off</li>
+          <li><svg><use href="#i-check"/></svg>Ultimate Performance plan, PCIe full speed</li>
+          <li><svg><use href="#i-check"/></svg>All 32 crosshairs + make your own</li>
+          <li><svg><use href="#i-check"/></svg>Game time mode, Auto Boost, 1 ms controller mode</li>
+          <li><svg><use href="#i-check"/></svg>Competitive &amp; Max FPS presets</li>
+          <li><svg><use href="#i-check"/></svg>Your key is made for your PC</li>
+        </ul>
+        <a class="btn btn-sun" href="buy.html"><svg><use href="#i-crown"/></svg>Buy Premium · instant key</a>
+        <a class="btn btn-ghost" href="https://discord.gg/mBEDWzEGN" target="_blank" rel="noopener">or buy on Discord</a>
+        <p class="fine">Try it free for 1 day inside RyzeX. Not happy after buying? Full refund within 3 days.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv"><div class="eyebrow">FAQ</div><h2>Questions</h2></div>
+    <div class="faq rv">
+      <details open><summary>Is RyzeX safe?</summary>
+        <p>RyzeX only changes normal Windows settings. It doesn't delete system files or turn off security, and it only installs a driver if you turn on the optional 1 ms controller mode (a Microsoft-signed driver you can remove anytime). Every setting is backed up before it changes, and RyzeX creates a System Restore point first. Press Undo all at any time to put everything back.</p></details>
+      <details><summary>Windows says "Windows protected your PC". What do I do?</summary>
+        <p>RyzeX is a new app and isn't code-signed yet (a paid certificate that big companies use), so Windows shows this warning for any new app like it. Click <b>More info</b>, then <b>Run anyway</b>.</p>
+        <p>If <b>Smart App Control</b> is on, Windows blocks unsigned apps completely. Signing RyzeX is planned so that it opens without warnings.</p></details>
+      <details><summary>My antivirus says RyzeX is dangerous. Is it?</summary>
+        <p>Some antivirus apps flag every tweak tool, because changing Windows settings is what they watch for. RyzeX doesn't hide anything: every change is listed in the app and can be undone.</p>
+        <p>Only download RyzeX from <a href="https://github.com/imran777khank1-cmd/ryzex/releases">our GitHub page</a> or this website. Copies from anywhere else can contain real viruses.</p>
+        <p><b>Check your file is the real one:</b> every release on our GitHub page shows a <b>SHA256</b> code. On your PC, open PowerShell in your Downloads folder and type <code>Get-FileHash RyzeX.zip</code>. If the code it shows is the same as on GitHub, your file is the original, untouched RyzeX.</p></details>
+      <details><summary>Will it give me more FPS?</summary>
+        <p>It depends on your PC. RyzeX removes things that cost frames and add delay, such as power saving, background apps and a monitor stuck at 60 Hz. A PC that was badly set up gains the most. It can't turn a weak PC into a high-end one, and anyone promising a fixed FPS number is guessing.</p></details>
+      <details><summary>Does it lower my ping?</summary>
+        <p>It makes ping steadier by removing power saving on your network card and background bandwidth use, and its ping test helps you pick the best Fortnite region. Your base ping mostly comes from the distance to the server and your connection. An Ethernet cable is the biggest fix.</p></details>
+      <details><summary>Does it work on PS5 or Xbox?</summary>
+        <p>No. RyzeX runs on Windows 10 and 11 PCs only. It does support PlayStation and Xbox <b>controllers</b> plugged into a PC.</p></details>
+      <details><summary>How do I buy Premium? Does it auto-renew?</summary>
+        <p>First, try it: in RyzeX, open Premium and press <b>Try free for 1 day</b>. To buy, press <b>Buy</b> in RyzeX (or <a href="buy.html">click here</a>), pay by card or Apple Pay ($8 for 1 month, $15 for 6 months or $25 lifetime) and your key appears instantly. It's made for your PC. You can also buy on our Discord. Nothing renews or charges you automatically. Not happy? Full refund within 3 days.</p></details>
+      <details><summary>How do I get a refund?</summary>
+        <p>Message us on <a href="https://discord.gg/mBEDWzEGN" target="_blank" rel="noopener">Discord</a> within 3 days of buying, with your payment ID. You get the full amount back, no questions asked. Everything is on our <a href="refund.html">refund page</a>.</p></details>
+      <details><summary>What does RyzeX collect about me?</summary>
+        <p>Almost nothing. No accounts, no ads, no tracking. RyzeX never sees your card (payments go through Ziina), your files or your passwords. It only uses the internet for the features you use, like updates, ping tests and player stats. Read our <a href="privacy.html">privacy policy</a>.</p></details>
+      <details><summary>Will tweaks get me banned in Fortnite?</summary>
+        <p>RyzeX changes Windows settings and Fortnite's own graphics settings file. It doesn't touch the game's files or memory and doesn't inject anything into the game.</p>
+        <p><b>No macros, no cheats, no game file edits. Your account stays safe.</b> Macros (one button that does several moves, or keys pressed for you automatically) break Epic's rules and can get accounts banned, so RyzeX will never have them.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap rv">
+    <h2>Ready to <span class="grad">rise</span>?</h2>
+    <p>Download RyzeX free, run a PC Scan and see what your PC is holding back.</p>
+    <div class="ctas">
+      <a class="btn btn-sun" href="https://github.com/imran777khank1-cmd/ryzex/releases/latest/download/RyzeX.zip"><svg><use href="#i-dl"/></svg>Download free</a>
+      <a class="btn btn-ghost" href="buy.html"><svg><use href="#i-crown"/></svg>Get Premium <small>$8/mo</small></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="logo.png" alt=""><span class="grad">RYZEX</span></a>
+    <span><svg width="14" height="14" style="vertical-align:-2px;margin-right:6px"><use href="#i-win"/></svg>Windows 10 &amp; 11 (64-bit)</span>
+    <span class="foot-links"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refund.html">Refunds</a><a href="https://discord.gg/mBEDWzEGN" target="_blank" rel="noopener">Discord</a></span>
+    <span>RyzeX is not affiliated with, endorsed by or sponsored by Epic Games. Fortnite is a trademark of Epic Games, Inc.</span>
+  </div>
+</footer>
+
+<script>
+// Reviews: read the published Google Sheet (CSV). Only reviews the player agreed to show are listed.
+(function () {
+  var URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTkKQmq7CIwVtuEZpSBcsbt7veMRsFP7d0DL0bj0_SQSlinertVw5C3mo9f2IVVzGZx-bZyXm7pzGsv/pub?gid=354388078&single=true&output=csv';
+  var BAD = ['fuck','shit','bitch','nigg','fag','cunt','dick','pussy','whore','slut','retard','porn','merde','putain','connard','salope','encul','niquer','nique ta','batard','شرموط','منيوك','قحب'];
+  function bad(t) { t = (t || '').toLowerCase(); return BAD.some(function (b) { return t.indexOf(b) >= 0; }); }
+  function csv(text) {
+    var rows = [], row = [], cell = '', q = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(cell); cell = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cell); cell = ''; rows.push(row); row = []; }
+      else cell += c;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+  function stars(n) { var s = document.createElement('span'); s.className = 'rv-stars'; for (var i = 1; i <= 5; i++) { var x = document.createElement('span'); x.textContent = '★'; if (i <= Math.round(n)) x.className = 'on'; s.appendChild(x); } return s; }
+  fetch(URL).then(function (r) { return r.ok ? r.text() : ''; }).then(function (text) {
+    if (!text) return;
+    var rows = csv(text), list = [], sum = 0, n = 0;
+    for (var i = 1; i < rows.length; i++) {
+      var r = rows[i], st = parseInt((r[1] || '').trim(), 10);
+      if (!(st >= 1 && st <= 5)) continue;
+      sum += st; n++;
+      var comment = (r[2] || '').trim(), name = (r[3] || '').trim() || 'RyzeX player', show = (r[4] || '').trim().toLowerCase() === 'yes';
+      if (!show || comment.length < 2 || bad(comment) || bad(name)) continue;
+      list.push({ st: st, comment: comment.slice(0, 400), name: name.slice(0, 30), date: (r[0] || '').split(' ')[0] });
+    }
+    if (!n) return;
+    var avg = sum / n;
+    var sum_ = document.getElementById('rvSummary');
+    sum_.textContent = 'Real ratings sent from inside the RyzeX app.';
+    var big = document.createElement('div'); big.className = 'rv-big';
+    big.appendChild(stars(avg));
+    var b = document.createElement('b'); b.textContent = avg.toFixed(1); big.appendChild(b);
+    var c = document.createElement('span'); c.textContent = n + (n === 1 ? ' rating' : ' ratings'); big.appendChild(c);
+    sum_.parentNode.appendChild(big);
+    var grid = document.getElementById('rvGrid');
+    list.reverse().slice(0, 9).forEach(function (rv) {
+      var card = document.createElement('div'); card.className = 'rv-card';
+      card.appendChild(stars(rv.st));
+      var p = document.createElement('p'); p.textContent = rv.comment; card.appendChild(p);
+      var by = document.createElement('div'); by.className = 'rv-by';
+      var nm = document.createElement('b'); nm.textContent = rv.name; by.appendChild(nm);
+      var d = document.createElement('span'); d.textContent = rv.date; by.appendChild(d);
+      card.appendChild(by); grid.appendChild(card);
+    });
+    document.getElementById('reviews').hidden = false;
+  }).catch(function () {});
+})();
+</script>
+<script>
+// Scroll effects: progress bar, hero parallax + tilt, reveal on scroll, stacking pages, count-up numbers, card spotlight
+(function () {
+  var root = document.documentElement; root.classList.add('js');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bar = document.getElementById('progress'), shot = document.getElementById('shotWrap');
+  var pages = [].slice.call(document.querySelectorAll('.page'));
+  var ticking = false;
+  function frame() {
+    ticking = false;
+    var y = scrollY, h = innerHeight, max = document.documentElement.scrollHeight - h;
+    bar.style.setProperty('--p', max > 0 ? (y / max).toFixed(4) : 0);
+    if (reduce) return;
+    if (y < h * 1.5) root.style.setProperty('--sy', y.toFixed(1));
+    if (shot) { var r = shot.getBoundingClientRect(); var t = Math.min(1, Math.max(0, (r.top - h * .25) / (h * .6))); shot.style.setProperty('--tilt', t.toFixed(3)); }
+    if (innerWidth > 620) pages.forEach(function (p, i) {
+      var next = pages[i + 1]; if (!next) return;
+      var nr = next.getBoundingClientRect(), pr = p.getBoundingClientRect();
+      var k = Math.min(1, Math.max(0, 1 - (nr.top - pr.top) / pr.height));
+      p.style.setProperty('--sc', (1 - k * .07).toFixed(4));
+      p.style.setProperty('--br', (1 - k * .45).toFixed(3));
+    });
+  }
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+  addEventListener('resize', frame); frame();
+
+  function count(el) {
+    var end = +el.dataset.count, t0 = null;
+    function step(ts) { if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / 1300); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); }
+    if (reduce) return; el.textContent = '0'; requestAnimationFrame(step);
+  }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in'); io.unobserve(e.target);
+      var c = e.target.querySelector('[data-count]'); if (c) count(c);
+    });
+  }, { threshold: .15, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.rv, .rv-l, .rv-r').forEach(function (el) { io.observe(el); });
+
+  document.addEventListener('pointermove', function (e) {
+    var c = e.target.closest && e.target.closest('.feat, .also div, .stat, .hcol'); if (!c) return;
+    var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+})();
+</script>
+</body>
+</html>
